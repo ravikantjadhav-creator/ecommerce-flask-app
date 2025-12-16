@@ -13,3 +13,4 @@ build/
 .vscode/
 *.sqlite3
 .DS_Store
+.expo/
