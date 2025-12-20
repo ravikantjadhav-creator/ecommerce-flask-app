@@ -14,3 +14,7 @@ build/
 *.sqlite3
 .DS_Store
 .expo/
+*.log
+__pycache__/
+.env
+
