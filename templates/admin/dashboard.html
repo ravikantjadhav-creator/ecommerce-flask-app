@@ -3,8 +3,9 @@
 {% block page_title %}Dashboard{% endblock %}
 
 {% block content %}
-<!-- Statistics Cards -->
+<!-- ===================== STATISTICS ===================== -->
 <div class="row g-4 mb-4">
+
     <div class="col-lg-3 col-md-6">
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-center">
@@ -18,7 +19,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="col-lg-3 col-md-6">
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-center">
@@ -32,7 +33,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="col-lg-3 col-md-6">
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-center">
@@ -46,7 +47,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="col-lg-3 col-md-6">
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-center">
@@ -62,15 +63,18 @@
             </div>
         </div>
     </div>
+
 </div>
 
-<!-- Recent Orders -->
+<!-- ===================== RECENT ORDERS ===================== -->
 <div class="row g-4">
+
     <div class="col-lg-8">
         <div class="card shadow-sm">
             <div class="card-header bg-white">
                 <h5 class="mb-0">Recent Orders</h5>
             </div>
+
             <div class="card-body p-0">
                 {% if recent_orders %}
                 <div class="table-responsive">
@@ -90,15 +94,18 @@
                             <tr>
                                 <td><code>{{ order.order_number }}</code></td>
                                 <td>{{ order.customer_name }}</td>
-                                <td>{{ order.total_amount|currency }}</td>
+                                <td>{{ order.total_amount | currency }}</td>
                                 <td>
-                                    <span class="badge bg-{{ 'success' if order.status == 'delivered' else 'primary' if order.status == 'confirmed' else 'warning' }}">
+                                    <span class="badge bg-{{ 
+                                        'success' if order.status == 'delivered' 
+                                        else 'primary' if order.status == 'confirmed' 
+                                        else 'warning' }}">
                                         {{ order.status }}
                                     </span>
                                 </td>
                                 <td>{{ order.created_at.strftime('%b %d, %Y') }}</td>
                                 <td>
-                                    <a href="{{ url_for('admin_order_detail', order_id=order.id) }}" 
+                                    <a href="{{ url_for('admin_order_detail', order_id=order.id) }}"
                                        class="btn btn-sm btn-outline-primary">
                                         <i class="bi bi-eye"></i>
                                     </a>
@@ -112,6 +119,7 @@
                 <p class="text-center text-muted py-4">No orders yet</p>
                 {% endif %}
             </div>
+
             <div class="card-footer bg-white text-center">
                 <a href="{{ url_for('admin_orders') }}" class="btn btn-sm btn-outline-primary">
                     View All Orders <i class="bi bi-arrow-right"></i>
@@ -119,13 +127,14 @@
             </div>
         </div>
     </div>
-    
-    <!-- Low Stock Products -->
+
+    <!-- ===================== LOW STOCK ===================== -->
     <div class="col-lg-4">
         <div class="card shadow-sm">
             <div class="card-header bg-white">
                 <h5 class="mb-0">Low Stock Alert</h5>
             </div>
+
             <div class="card-body p-0">
                 {% if low_stock_products %}
                 <div class="list-group list-group-flush">
@@ -142,9 +151,12 @@
                     {% endfor %}
                 </div>
                 {% else %}
-                <p class="text-center text-muted py-4">All products well-stocked!</p>
+                <p class="text-center text-muted py-4">
+                    All products well-stocked!
+                </p>
                 {% endif %}
             </div>
+
             <div class="card-footer bg-white text-center">
                 <a href="{{ url_for('admin_products') }}" class="btn btn-sm btn-outline-primary">
                     Manage Products <i class="bi bi-arrow-right"></i>
@@ -152,5 +164,6 @@
             </div>
         </div>
     </div>
+
 </div>
 {% endblock %}
